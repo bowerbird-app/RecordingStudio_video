@@ -1,3 +1,4 @@
 # API 1.12 and newer raise at boot when this file is missing.
-# The dummy registration boot loads Recording Studio API. Shared settings stay empty.
-shared: {}
+# API 1.26 and newer require root_type before configuration.validate!.
+shared:
+  root_type: Workspace

@@ -10,7 +10,7 @@ gem "recording_studio_trashable", "~> 1.2",
 
 # Root switcher for the top nav
 gem "recording_studio_cache", "~> 0.8", github: "bowerbird-app/RecordingStudio_cache", tag: "v0.8.0"
-# API v1.19.0 needs Logs (>= 0.8.0, < 2), Metrics (>= 0.9.0, < 2),
+# API v1.31.0 needs Logs (>= 0.8.0, < 2), Metrics (>= 0.9.0, < 2),
 # Moveable (>= 5.0, < 7), Trashable (>= 0.17.0, < 2), Accessible (>= 0.50, < 2),
 # and Recording Studio (>= 7.7, < 8). Moveable is not on RubyGems and needs
 # Icons, so both are pinned here. Metrics matches the root pin.
@@ -80,10 +80,10 @@ group :development, :test do
   # Real API registry for boot/registration tests (not a gemspec dependency).
   # require: false so normal dummy boot skips it; set RECORDING_STUDIO_VIDEO_LOAD_API=1
   # in application.rb to require it at boot for the rails runner registration test.
-  # v1.19.0 requires Accessible >= 0.50 and Recording Studio >= 7.7.
-  # List meta.total_count is omitted unless the request passes include_total=true.
-  # Boot requires config/recording_studio_api.yml (shared: {}).
-  gem "recording_studio_api", "~> 1.19", github: "bowerbird-app/RecordingStudio_api", tag: "v1.19.0", require: false
+  # v1.31.0 requires Accessible >= 0.50 and Recording Studio >= 7.7.
+  # Response types live on output_keys and on each field. A field openapi hash raises.
+  # Boot requires config/recording_studio_api.yml with root_type.
+  gem "recording_studio_api", "~> 1.31", github: "bowerbird-app/RecordingStudio_api", tag: "v1.31.0", require: false
 
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"

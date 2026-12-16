@@ -9,11 +9,19 @@ module RecordingStudioVideo
       ::RecordingStudioApi.register_recordable_type_api(
         ::RecordingStudioVideo::Video.name,
         serializer: serializer,
-        output_keys: ::RecordingStudioVideo::Video::WRITABLE,
+        output_keys: output_keys,
         writable_attributes: ::RecordingStudioVideo::Video::WRITABLE,
         fields: derived_fields,
         auto_capability_actions: false
       )
+    end
+
+    def self.output_keys
+      {
+        url: { type: "string" },
+        title: { type: "string", nullable: true },
+        description: { type: "string", nullable: true }
+      }
     end
 
     def self.derived_fields
@@ -21,7 +29,8 @@ module RecordingStudioVideo
         {
           resolver: ->(context) { context.recordable.public_send(name) },
           include: true,
-          openapi: { type: "string", nullable: true }
+          type: "string",
+          nullable: true
         }
       end
     end
@@ -31,6 +40,6 @@ module RecordingStudioVideo
         ::RecordingStudioVideo::Video::WRITABLE.index_with { |name| video.public_send(name) }
       end
     end
-    private_class_method :serializer
+    private_class_method :output_keys, :serializer
   end
 end

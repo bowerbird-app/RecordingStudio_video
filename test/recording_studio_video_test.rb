@@ -4,14 +4,20 @@ require "test_helper"
 
 class RecordingStudioVideoTest < Minitest::Test
   def test_version_matches_release
-    assert_equal "0.7.1", ::RecordingStudioVideo::VERSION
+    assert_equal "0.7.2", ::RecordingStudioVideo::VERSION
     changelog = File.read(File.expand_path("../CHANGELOG.md", __dir__))
+    notes = changelog[changelog.index("## [0.7.2]")...changelog.index("## [0.7.1]")]
+    assert_includes notes, "v1.31.0"
+    assert_includes notes, "output_keys"
+    assert_includes notes, "No migration"
+    assert_includes changelog, "[0.7.2]: https://github.com/bowerbird-app/RecordingStudio_video/compare/v0.7.1...v0.7.2"
+    assert_includes changelog, "[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_video/compare/v0.7.2...HEAD"
+
     notes = changelog[changelog.index("## [0.7.1]")...changelog.index("## [0.7.0]")]
     assert_includes notes, "errors.full_messages"
     assert_includes notes, "recording_studio_video_test"
     assert_includes notes, "YouTube and Vimeo"
     assert_includes changelog, "[0.7.1]: https://github.com/bowerbird-app/RecordingStudio_video/compare/v0.7.0...v0.7.1"
-    assert_includes changelog, "[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_video/compare/v0.7.1...HEAD"
 
     notes = changelog[changelog.index("## [0.7.0]")...changelog.index("## [0.6.5]")]
     assert_includes notes, "v7.8.0"
@@ -103,7 +109,7 @@ class RecordingStudioVideoTest < Minitest::Test
     assert_includes gemfile, 'github: "bowerbird-app/RecordingStudio_logs", tag: "v0.8.2"'
     assert_includes gemfile, 'github: "bowerbird-app/RecordingStudio_icons", tag: "v0.5.0", require: false'
     assert_includes gemfile, 'github: "bowerbird-app/RecordingStudio_moveable", tag: "v6.0.3", require: false'
-    assert_includes gemfile, 'github: "bowerbird-app/RecordingStudio_api", tag: "v1.19.0", require: false'
+    assert_includes gemfile, 'github: "bowerbird-app/RecordingStudio_api", tag: "v1.31.0", require: false'
     assert_includes root_gemfile, 'github: "bowerbird-app/RecordingStudio_root_switchable", tag: "v0.16.1"'
     assert_includes root_gemfile, 'github: "bowerbird-app/RecordingStudio_cache", tag: "v0.8.0"'
     assert_includes root_gemfile, 'github: "bowerbird-app/RecordingStudio_metrics", tag: "v0.10.0"'
@@ -116,7 +122,8 @@ class RecordingStudioVideoTest < Minitest::Test
     refute_includes install_page, "icon_controller"
     refute_includes install_page, "flat-pack--icon"
     api_config = File.read(File.expand_path("dummy/config/recording_studio_api.yml", __dir__))
-    assert_includes api_config, "shared: {}"
+    assert_includes api_config, "shared:"
+    assert_includes api_config, "root_type: Workspace"
     upgrading = File.read(File.expand_path("../UPGRADING.md", __dir__))
     assert_includes upgrading, "MUST run"
     %w[

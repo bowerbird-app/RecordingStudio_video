@@ -31,8 +31,20 @@ class VideoApiRegistrationBootTest < ActiveSupport::TestCase
         unless registration.output_keys.sort == %w[description title url]
           raise "bad output: #{registration.output_keys.inspect}"
         end
+        expected_output = {
+          "url" => { type: "string" },
+          "title" => { type: "string", nullable: true },
+          "description" => { type: "string", nullable: true }
+        }
+        unless registration.output_schema == expected_output
+          raise "bad output schema: #{registration.output_schema.inspect}"
+        end
         unless registration.fields.keys.sort == %w[canonical_url content_type provider]
           raise "bad fields: #{registration.fields.keys.inspect}"
+        end
+        registration.fields.each do |name, field|
+          schema = { type: "string", nullable: true }
+          raise "bad field schema #{name}: #{field.schema.inspect}" unless field.schema == schema
         end
         unless registration.openapi == {}
           raise "bad openapi: #{registration.openapi.inspect}"
