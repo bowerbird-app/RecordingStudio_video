@@ -200,7 +200,14 @@ class VideoRecordableTest < ActiveSupport::TestCase
     end
 
     assert_equal "RecordingStudioVideo::Video", registered[:name]
-    assert_equal real_video::WRITABLE, registered[:output_keys]
+    assert_equal(
+      {
+        url: { type: "string" },
+        title: { type: "string", nullable: true },
+        description: { type: "string", nullable: true }
+      },
+      registered[:output_keys]
+    )
     assert_equal real_video::WRITABLE, registered[:writable_attributes]
     assert_equal real_video::DERIVED, registered[:field_keys]
     assert_nil registered[:openapi_tags]

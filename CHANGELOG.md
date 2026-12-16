@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+## [0.7.2] - 2026-12-16
+
+### Changed
+
+- Video API output types follow Recording Studio API 1.31.0. `url` is a string. `title` and `description` are nullable strings, declared on `output_keys`. `provider`, `canonical_url`, and `content_type` are nullable strings declared on the field. A field `openapi` hash is gone. Writable attributes stay `title`, `url`, and `description`. The registration still sets no OpenAPI tags.
+- Dummy development/test pins API `v1.31.0`. `config/recording_studio_api.yml` sets `root_type: Workspace` so API 1.26 and newer can boot.
+
+### Upgrade notes
+
+- Bump to `0.7.2`. No migration. Hosts on Recording Studio API 1.31 declare response types on `output_keys` or the field. This gem does that for Video. Hosts still need `root_type` on each API they load.
+- Compare [v0.7.1...v0.7.2](https://github.com/bowerbird-app/RecordingStudio_video/compare/v0.7.1...v0.7.2).
+
 ## [0.7.1] - 2026-11-23
 
 ### Changed
@@ -324,7 +336,8 @@ A host that has never installed this gem should do the following.
 
 The install generator does not mount a route. The host owns the form, the routes, and the buttons.
 
-[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_video/compare/v0.7.1...HEAD
+[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_video/compare/v0.7.2...HEAD
+[0.7.2]: https://github.com/bowerbird-app/RecordingStudio_video/compare/v0.7.1...v0.7.2
 [0.7.1]: https://github.com/bowerbird-app/RecordingStudio_video/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/bowerbird-app/RecordingStudio_video/compare/v0.6.5...v0.7.0
 [0.6.5]: https://github.com/bowerbird-app/RecordingStudio_video/compare/v0.6.4...v0.6.5

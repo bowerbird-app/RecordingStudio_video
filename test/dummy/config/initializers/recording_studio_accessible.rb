@@ -13,5 +13,7 @@ module DummyAccessibleAuth
 end
 
 RecordingStudioAccessible.configure do |config|
-  config.access_actor_types = [ "User" ]
+  actor_types = [ "User" ]
+  actor_types << "RecordingStudioApi::ApiClient" if defined?(::RecordingStudioApi)
+  config.access_actor_types = actor_types
 end
