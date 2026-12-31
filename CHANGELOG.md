@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-31
+
+### Changed
+
+- Development and dummy Gemfiles pin Recording Studio `v7.17.0` (`~> 7.17`) and Flatpack `v0.5.42` (`~> 0.5`). Accessible is `v0.71.0`, Trashable `v1.3.4`, Cache `v0.11.0`, Metrics `v0.12.0`, External Embed `v0.10.0`, and Root Switchable `v0.22.1`. Dummy also pins API `v1.33.0`, Logs `v0.9.0`, Moveable `v6.1.1`, and Icons `v0.6.0`. These are development and dummy pins. Gemspec runtime floors stay `recording_studio >= 7.0`, `< 8.0`, `recording_studio_external_embed >= 0.6.0`, and `flat_pack >= 0.1.341`. Runtime of this gem does not change.
+- Security: lockfile-only dependency updates (action_text-trix 2.1.19 to 2.1.21, bootsnap 1.26.0 to 1.27.1, crass 1.0.8 to 1.0.10, kamal 2.12.0 to 2.13.0, nokogiri 1.19.7 to 1.20.0, puma 8.1.2 to 8.2.1, rdoc 8.1.0 to 8.2.0, simplecov 1.3.2 to 1.3.3).
+
+### Upgrade notes
+
+- Bump to `0.8.0`. No migration from this gem. Hosts keep the gemspec floors. Development pins moved; hosts do not need those pins unless they load the same gems.
+- Compare [v0.7.2...v0.8.0](https://github.com/bowerbird-app/RecordingStudio_video/compare/v0.7.2...v0.8.0).
+
 ## [0.7.2] - 2026-12-16
 
 ### Changed
@@ -336,7 +348,8 @@ A host that has never installed this gem should do the following.
 
 The install generator does not mount a route. The host owns the form, the routes, and the buttons.
 
-[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_video/compare/v0.7.2...HEAD
+[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_video/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/bowerbird-app/RecordingStudio_video/compare/v0.7.2...v0.8.0
 [0.7.2]: https://github.com/bowerbird-app/RecordingStudio_video/compare/v0.7.1...v0.7.2
 [0.7.1]: https://github.com/bowerbird-app/RecordingStudio_video/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/bowerbird-app/RecordingStudio_video/compare/v0.6.5...v0.7.0

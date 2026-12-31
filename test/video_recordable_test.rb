@@ -396,11 +396,11 @@ class VideoPlayerHelperTest < Minitest::Test
   end
 
   def test_player_renders_the_external_embed_wrapper_for_a_video_and_stays_empty_for_a_bad_url
-    video = RecordingStudioVideo::Video.new(url: YOUTUBE_URL, title: "Me at the zoo")
+    video = RecordingStudioVideo::Video.new(url: YOUTUBE_URL, title: "Studio cut")
     html = @view.recording_studio_video_player(video)
 
     assert_includes html, "recording-studio-external-embed"
-    refute_includes html, "Me at the zoo"
+    refute_includes html, "Studio cut"
 
     empty = @view.recording_studio_video_player(RecordingStudioVideo::Video.new(url: "https://example.com/watch/123"))
     assert_equal "", empty
