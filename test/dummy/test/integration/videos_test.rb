@@ -94,6 +94,7 @@ class VideosTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "&lt;script&gt;alert(1)&lt;/script&gt;"
     assert_includes response.body, "&quot;&gt;&lt;b&gt;zoo&lt;/b&gt;"
     assert_includes response.body, "recording-studio-external-embed"
+    assert_equal ExternalEmbedHttpStub::YOUTUBE_OEMBED_TITLE, ExternalEmbedHttpStub.iframe_title(response.body)
     refute_includes response.body, "<script>alert(1)</script>"
 
     recording = @root.videos.order(:created_at).last
@@ -102,6 +103,7 @@ class VideosTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_includes response.body, "Video URL"
     assert_includes response.body, "recording-studio-external-embed"
+    assert_equal ExternalEmbedHttpStub::YOUTUBE_OEMBED_TITLE, ExternalEmbedHttpStub.iframe_title(response.body)
     assert_operator response.body.index("Video URL"), :<, response.body.index("recording-studio-external-embed")
   end
 end
