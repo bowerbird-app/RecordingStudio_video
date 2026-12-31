@@ -6,6 +6,9 @@ require_relative "dummy/config/environment"
 
 require "rails/test_help"
 require_relative "support/dummy_accessible_grants"
+require_relative "support/external_embed_http_stub"
+
+ExternalEmbedHttpStub.install!
 
 class VideoRecordableTest < ActiveSupport::TestCase
   include DummyAccessibleGrants
@@ -400,7 +403,8 @@ class VideoPlayerHelperTest < Minitest::Test
     html = @view.recording_studio_video_player(video)
 
     assert_includes html, "recording-studio-external-embed"
-    refute_includes html, "Studio cut"
+    assert_equal ExternalEmbedHttpStub::YOUTUBE_OEMBED_TITLE, ExternalEmbedHttpStub.iframe_title(html)
+    refute_equal video.title, ExternalEmbedHttpStub.iframe_title(html)
 
     empty = @view.recording_studio_video_player(RecordingStudioVideo::Video.new(url: "https://example.com/watch/123"))
     assert_equal "", empty
@@ -408,7 +412,9 @@ class VideoPlayerHelperTest < Minitest::Test
 
     recording = RecordingStudio::Recording.new
     recording.define_singleton_method(:recordable) { video }
-    assert_includes @view.recording_studio_video_player(recording), "recording-studio-external-embed"
+    recording_html = @view.recording_studio_video_player(recording)
+    assert_includes recording_html, "recording-studio-external-embed"
+    assert_equal ExternalEmbedHttpStub::YOUTUBE_OEMBED_TITLE, ExternalEmbedHttpStub.iframe_title(recording_html)
     assert_equal "", @view.recording_studio_video_player(Object.new)
   end
 
